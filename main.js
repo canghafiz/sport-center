@@ -1,0 +1,12 @@
+const{app,BrowserWindow,ipcMain,dialog,Menu,protocol,net}=require('electron'),{pathToFileURL}=require('url'),fs=require('fs'),path=require('path');
+app.commandLine.appendSwitch('force_high_performance_gpu');
+const dir=()=>{const d=path.join(app.getPath('userData'),'simpanan');fs.mkdirSync(d,{recursive:true});return d};
+const nama=id=>path.join(dir(),String(id).replace(/[^a-z0-9_-]/gi,'')+'.json');
+ipcMain.handle('daftar',()=>fs.readdirSync(dir()).filter(f=>f.endsWith('.json')).flatMap(f=>{try{return[JSON.parse(fs.readFileSync(path.join(dir(),f),'utf8'))]}catch{return[]}}));
+ipcMain.handle('simpan',(_,s)=>{const f=nama(s.id);fs.writeFileSync(f+'.baru',JSON.stringify(s));fs.renameSync(f+'.baru',f)});
+ipcMain.handle('hapus',(_,id)=>{const f=nama(id);if(fs.existsSync(f))fs.renameSync(f,f+'.dihapus')});
+ipcMain.handle('foto',async(_,u)=>{const r=await dialog.showSaveDialog({defaultPath:path.join(app.getPath('pictures'),'sport-center.png'),filters:[{name:'Gambar',extensions:['png']}]});if(!r.canceled)fs.writeFileSync(r.filePath,Buffer.from(u.split(',')[1],'base64'));return!r.canceled});
+ipcMain.handle('layar',()=>{const w=BrowserWindow.getAllWindows()[0];w.setFullScreen(!w.isFullScreen())});ipcMain.handle('keluar',()=>app.quit());
+protocol.registerSchemesAsPrivileged([{scheme:'sc',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true}}]);
+app.whenReady().then(()=>{protocol.handle('sc',q=>{const p=path.normalize(path.join(__dirname,decodeURIComponent(new URL(q.url).pathname)));if(!p.startsWith(__dirname))return new Response('',{status:403});return net.fetch(pathToFileURL(p).toString())});Menu.setApplicationMenu(null);const w=new BrowserWindow({width:1440,height:860,minWidth:1000,minHeight:640,backgroundColor:'#9fd0ea',show:false,webPreferences:{preload:path.join(__dirname,'preload.js')}});w.maximize();w.show();w.loadURL('sc://main/index.html')});
+app.on('window-all-closed',()=>app.quit());

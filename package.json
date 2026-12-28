@@ -1,0 +1,20 @@
+{
+  "name": "sport-center",
+  "productName": "Sport Center",
+  "version": "1.0.0",
+  "description": "Game membangun pusat sepak bola dan futsal",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "rakit": "bash rakit.sh",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@gltf-transform/cli": "^4.5.1",
+    "electron": "^38.2.0",
+    "esbuild": "^0.25.9",
+    "three": "^0.180.0"
+  }
+}

@@ -1,0 +1,8 @@
+SPORT CENTER: SUMBER BAHAN
+
+Model 3D, tekstur, dan langit: Poly Haven (polyhaven.com) dan ambientCG (ambientcg.com), CC0.
+Lambang di perakit logo klub: game-icons.net (Lorc, Delapouite, dan kontributor lain), CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Warna dan garis tepinya diubah.
+Huruf: Gabarito, SIL Open Font License 1.1.
+Mesin 3D: three.js, MIT. Aplikasi desktop: Electron, MIT.
+
+Semua merek, klub, dan sponsor di game ini rekaan.

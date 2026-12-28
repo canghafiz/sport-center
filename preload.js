@@ -1,0 +1,1 @@
+const{contextBridge,ipcRenderer:r}=require('electron');contextBridge.exposeInMainWorld('berkas',Object.fromEntries(['daftar','simpan','hapus','foto','layar','keluar'].map(k=>[k,(...a)=>r.invoke(k,...a)])));

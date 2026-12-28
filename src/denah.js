@@ -1,0 +1,30 @@
+// Denah di sudut panel: satu kompleks kecil dari satu sudut pandang. Tiap bagiannya tombol kategori.
+const S=7.35,CX=125,CY=60,T='#14304a',X=(x,z)=>CX+(x-z)*.866*S,Y=(x,y,z)=>CY+(x+z)*.5*S-y*S,q=(x,y,z)=>X(x,z).toFixed(1)+' '+Y(x,y,z).toFixed(1);
+const pl=(P,f,o='')=>`<path d="M${P.map(p=>q(...p)).join('L')}Z" fill="${f}" ${o}/>`,gr=(P,w=T,l=1.2)=>`<path d="M${P.map(p=>q(...p)).join('L')}" fill="none" stroke="${w}" stroke-width="${l}"/>`,N='stroke="none"';
+// bidang: menghadap kiri bawah (z tetap), kanan bawah (x tetap), dan atas (y tetap)
+const fz=(x,y,X2,Y2,z,f,o)=>pl([[x,y,z],[X2,y,z],[X2,Y2,z],[x,Y2,z]],f,o),fx=(z,y,Z2,Y2,x,f,o)=>pl([[x,y,z],[x,y,Z2],[x,Y2,Z2],[x,Y2,z]],f,o),fy=(x,z,X2,Z2,y,f,o)=>pl([[x,y,z],[X2,y,z],[X2,y,Z2],[x,y,Z2]],f,o);
+const kot=(x,y,z,X2,Y2,Z2,a,b,c)=>fy(x,z,X2,Z2,Y2,a)+fz(x,y,X2,Y2,Z2,b)+fx(z,y,Z2,Y2,X2,c),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const pohon=(x,z,s=1)=>{const a=X(x,z),b=Y(x,3*s,z),d=[[-6.5,2.5,6],[6.5,2.5,6],[0,-4.500,7.2],[0,3.500,6]],c=(e,f,o)=>d.map(([u,v,r])=>`<circle cx="${(a+u*s).toFixed(1)}" cy="${(b+v*s).toFixed(1)}" r="${(r*s+e).toFixed(1)}" fill="${f}" ${o}/>`).join('');return`<path d="M${q(x,0,z)}L${q(x,2*s,z)}" stroke="${T}" stroke-width="5"/><path d="M${q(x,0,z)}L${q(x,2*s,z)}" stroke="#7a4b2a" stroke-width="2.600"/>${c(1.3,T,N)}${c(0,'#4f9d4c',N)}<circle cx="${(a-2*s).toFixed(1)}" cy="${(b-5.500*s).toFixed(1)}" r="${(3.4*s).toFixed(1)}" fill="#7cc06a" ${N}/>`};
+export const denah=(aktif,KB,[k1,k2])=>{const g=(v,p)=>`<g data-a="nav" data-v="${v}" role="button" tabindex="0" aria-label="${KB[v]}" class="${aktif===v?'on':''}"><title>${KB[v]}</title>${p}</g>`,by=x=>.7+(4.5-x)*.92,mrk=['#1f5fbf','#e2483a','#ffc61a','#1d9a8a','#7a4fb0'];
+return`<b id="dnama">${KB[aktif]||'Klik bagian yang mau dibangun'}</b><svg id="denah" viewBox="-6 22 262 200"><filter id="putih" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".33 .47 .83 .92 1"/><feFuncG type="table" tableValues=".42 .56 .88 .95 1"/><feFuncB type="table" tableValues=".52 .66 .93 .97 1"/></feComponentTransfer></filter><g class="dasar">
+${fz(0,-1.3,20,0,20,'#8a5a33')+fx(0,-1.3,20,0,20,'#74492a')+fy(0,0,20,20,0,'#7cc06a')}</g>
+${g('taman',pohon(1.3,1.6)+pohon(1.2,5.2,.82))}
+${g('ruangan',fy(3,1,8.6,7,.15,'#f7e6c4')+fz(3,0,8.6,2.3,1,P0)+fx(1,0,7,2.3,3,'#dfe7ea')+fz(3,2.3,8.6,2.3,1,P0)+fx(1,.15,4.2,2.3,5.9,'#cfdade')+fz(5.9,.15,7.4,2.3,4.2,P0)+gr([[3,.15,4.4],[4.7,.15,4.4]],'#dcbf8d')+kot(3.7,.15,5,5,.9,6.2,'#9fd2ec','#6fb2d6','#5a9cc0'))}
+${g('lantai',fy(9,7,18.6,9.2,.12,'#d9a566')+R(5,i=>gr([[10.6+i*1.6,.12,7],[10.6+i*1.6,.12,9.2]],'#a87440',1)))}
+${g('dinding',fx(1,0,7,5,17,O1)+R(4,i=>gr([[17,1+i,1],[17,1+i,7]],'#e9a58c',1)))}
+${g('cat',fz(9,.9,17,5,7,'#f6dfae')+R(7,i=>gr([[10+i,.9,7],[10+i,5,7]],'#e3bf80',1))+fz(9,.9,17,5,7,'none'))}
+${g('lis',fz(9,0,17,.9,7,P0))}
+${g('jendela',fz(9.8,1.7,12.4,4,7.02,'#9fd2ec')+gr([[11.1,1.7,7.02],[11.1,4,7.02]])+gr([[9.8,2.85,7.02],[12.4,2.85,7.02]])+pl([[17.02,2,3],[17.02,2,5.2],[17.02,4,5.2],[17.02,4,3]],'#7fbbd9')+gr([[17.02,2,4.1],[17.02,4,4.1]]))}
+${g('pintu',fz(13.6,.1,15.9,4,7.03,'#8a4f2a')+`<circle cx="${X(15.4,7)}" cy="${Y(15.4,2,7)}" r="1.300" fill="#ffc61a" ${N}/>`)}
+${g('atap',pl([[17.6,5,.6],[17.6,8,4],[17.6,5,7.6],[17,5,7],[17,5,1]],'#f6dfae')+pl([[8.4,4.8,7.8],[17.7,4.8,7.8],[17.7,8.1,4],[8.4,8.1,4]],'#d0573a')+R(5,i=>gr([[9.9+i*1.55,4.8,7.8],[9.9+i*1.55,8.1,4]],'#a53f28',1))+pl([[17.7,4.8,7.8],[17.7,8.1,4],[17.7,4.8,.3],[17.7,5.4,.3],[17.7,8.7,4],[17.7,5.4,7.8]],'#a53f28')+pl([[8.4,8.1,4],[17.7,8.1,4],[17.7,8.7,4],[8.4,8.7,4]],'#e58a6c'))}
+${g('struktur',R(5,i=>kot(17.7,0,1.6+i*1.1,19.6,4-i*.8,2.7+i*1.1,'#eef2f3','#c3ced4','#a9b7bf')))}
+${g('merek',R(5,i=>fz(5.8+i*2.4,0,8.2+i*2.4,1.25,10,mrk[i])+`<circle cx="${X(7+i*2.4,10)}" cy="${Y(7+i*2.4,.62,10)}" r="1.900" fill="#fff" ${N}/>`))}
+${g('lapangan',fy(5.8,10.5,18,18.2,.05,'#4aa657')+R(3,i=>fy(7.83+i*4.06,10.5,9.86+i*4.06,18.2,.05,'#5cb868',N))+[[[6.4,.05,11],[17.4,.05,11],[17.4,.05,17.7],[6.4,.05,17.7],[6.4,.05,11]],[[11.9,.05,11],[11.9,.05,17.7]],[[6.4,.05,12.6],[8.2,.05,12.6],[8.2,.05,16.1],[6.4,.05,16.1]],[[17.4,.05,12.6],[15.6,.05,12.6],[15.6,.05,16.1],[17.4,.05,16.1]]].map(L=>gr(L,'#fff',1.4)).join('')+`<ellipse cx="${X(11.9,14.35)}" cy="${Y(11.9,.05,14.35)}" rx="9" ry="5.200" fill="none" stroke="#fff" stroke-width="1.400"/>`+fy(5.8,10.5,18,18.2,.05,'none'))}
+${g('selubung',fx(9.4,4.8,18.6,8.2,.2,'#2f6fb5')+R(7,i=>pl([[.2,4.8,9.4+i*1.4],[.2,4.8,10+i*1.4],[.2,8.2,10.5+i*1.4],[.2,8.2,9.9+i*1.4]].map(p=>[p[0],p[1],Math.min(p[2],18.6)]),'#e8f1f6',N))+fx(9.4,4.8,18.6,8.2,.2,'none'))}
+${g('tribun',pl([[0,0,18.6],[5,0,18.6],[5,.7,18.6],[4.5,.7,18.6],[.2,4.7,18.6],[.2,8.2,18.6],[0,8.2,18.6]],'#cfd8dd')+fx(9.4,0,18.6,.7,5,'#e6ecef')+fy(4.5,9.4,5,18.6,.7,'#f4f7f8'))}
+${g('polat',R(5,i=>{const a=4.5-i*.86,b=a-.86,m=(18.6-9.4)/8;return R(8,j=>pl([[a,by(a),9.4+j*m],[a,by(a),9.4+(j+1)*m],[b,by(b),9.4+(j+1)*m],[b,by(b),9.4+j*m]],(i+j)%4<2?k1:k2,`stroke="${T}" stroke-width=".5"`))})+pl([[4.5,by(4.5),9.4],[4.5,by(4.5),18.6],[.2,by(.2),18.6],[.2,by(.2),9.4]],'none'))}
+${g('logot',(()=>{const p=(u,v)=>{const x=4.1-v*3.5;return[x,by(x)+.05,14+(.5-u)*4.4]};return pl([p(0,1),p(1,1),p(1,.42),p(.5,0),p(0,.42)],'#ffc61a')+pl([p(.36,.99),p(.64,.99),p(.64,.12),p(.5,0),p(.36,.12)],T,N)+pl([p(0,1),p(1,1),p(1,.42),p(.5,0),p(0,.42)],'none')})())}
+${g('atapt',pl([[-.2,8.2,9],[-.2,8.2,19],[3.4,9,19],[3.4,9,9]],'#f7fafb')+R(5,i=>gr([[-.2,8.2,10.65+i*1.67],[3.4,9,10.65+i*1.67]],'#b8c6ce',1))+pl([[3.4,9,9],[3.4,9,19],[3.4,8.4,19],[3.4,8.4,9]],k1)+pl([[-.2,8.2,19],[3.4,9,19],[3.4,8.4,19],[-.2,7.6,19]],'#aab8c0'))}
+${g('pagar',R(17,i=>pl([[.9+i*1.13,0,19.5],[1.45+i*1.13,0,19.5],[1.45+i*1.13,1.5,19.5],[1.18+i*1.13,1.95,19.5],[.9+i*1.13,1.5,19.5]],P0,`stroke="${T}" stroke-width=".9"`))+gr([[.4,.85,19.5],[19.5,.85,19.5]],T,2.6)+gr([[.4,.85,19.5],[19.5,.85,19.5]],P0,1.2))}
+</svg>`};
+const P0='#ffffff',O1='#c8613f';

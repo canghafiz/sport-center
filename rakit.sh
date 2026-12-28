@@ -1,0 +1,1 @@
+cd "$(dirname "$0")" && cp src/index.src.html index.html && npx esbuild src/app.js --bundle --minify --outfile=app.js --log-level=warning && npx esbuild src/gaya.css --bundle --minify --outfile=app.css --loader:.woff2=dataurl --log-level=warning && ls -la app.js app.css | awk '{print $5,$9}'
