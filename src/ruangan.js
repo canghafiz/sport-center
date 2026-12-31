@@ -1,10 +1,22 @@
 // Ruangan lengkap siap taruh; semua isinya barang biasa yang bisa dipindah dan diganti
-import{B,F}from'./contoh.js';
+import{B,F}from'./contoh.js';import{ruangLepas}from'./kolong.js';
 const PI=Math.PI,H=PI/2,nv='#1d3f5e',em='#e2b13c',kr='#f4f0e6',ty='#2f6f7a',LS='#ffffff';
 const lampu=(b,...P)=>{for(const[x,z,r]of P)b.g('lpanel',x,z,{h:3.45,r:r||0});return b};
 const luar=b=>b.lr(0,F('plester','#f1ece1',0,{bawah:'#8b8f8c'}));
 const basah=(c,p='#a9bab7')=>F('metro','#f6f7f4','#cfd4d2',{bawah:c,pm:'metro',pc:c,pc2:p});
 export const RUANGJ={
+posmodern:{n:'Pos satpam kaca',i:'5 × 3,4 m, meja CCTV, loker, dispenser, palang parkir',f(){const b=new B();b.R(0,-2.5,-1.7,2.5,1.7,3);b.lr(0,F('cat','#30373c'));b.dlm(0,0,0,F('cat','#eef1ef',0,{bawah:'#1d3f5e',atas:'#e2b13c'}),['terrazzo','#dcdcd6','#8d9aa0']);
+ b.b(0,'mati',0,1.7,{w:4.2,h:1.5,y:1,c:['#23292d']}).b(0,'mati',-2.5,.1,{w:2.6,h:1.5,y:1,c:['#23292d']}).b(0,'loketj',2.5,.75,{w:1.2,h:1.1,y:1,c:['#e2b13c']}).b(0,'polos',2.5,-.85,{w:.95,c:['#dfe4e6','#e2b13c']});
+ b.o('mejacctv',-.6,.95,PI).o('arsip',-2.1,-1.3).o('mesin',-1.25,-1.2,0,{c:['#30505f','#e9edef']}).o('kursikerja',1.35,.8,H).o('lidahmertua',1.55,-1.35).d('papankunci',0,-.2,-1.7).d('jam',0,.75,-1.7).d('p3k',0,-2.5,-1.0).g('lpanel',-.9,0,{h:2.86}).g('lpanel',1.2,0,{h:2.86});
+ b.d('tanda',0,-1.5,1.9,{dy:2.76,p:{teks:'POS KEAMANAN',uk:0},c:['#e2b13c','#1d2a33']}).a('datar',0,0,5,3.4,.3,3,{o:.75,m:'cat',c:'#e2b13c',lis:'#30373c'}).o('portal',3.3,2.4,0,{p:{L:4,bk:0}}).o('ltaman',-3.1,2.3);return b.D}},
+posbata:{n:'Pos satpam bata',i:'4,2 × 4,2 m, atap genteng, bangku teras, dipan istirahat',f(){const b=new B();b.R(0,-2.1,-2.1,2.1,2.1,3);b.lr(0,F('bata','#b5583a'));b.dlm(0,0,0,F('cat','#f4ecd9',0,{bawah:'#2f6f4f'}),['tegel','#efe3cb','#8c5a3c']);
+ b.b(0,'krepyak',-1,2.1,{w:1.1,h:1.5,y:.85,c:['#fffaf0','#2f6f4f']}).b(0,'panel',1.05,2.1,{w:1,c:['#2f6f4f','#e2b13c']}).b(0,'kisi',2.1,0,{w:1.8,h:1.4,y:.95}).b(0,'kisi',-2.1,.4,{w:1.8,h:1.4,y:.95});
+ b.o('mejakerja',-1.1,1.2,PI).o('kursikerja',-1.1,.35).o('sofa',-.6,-1.45,0,{c:['#5b7d5a','#e9dcc0','#5b3a22']}).o('arsip',1.65,-1.7).d('papankunci',0,1.2,-2.1).d('jam',0,-.6,-2.1).d('p3k',0,-2.1,-1.2).g('lpanel',0,0,{h:2.86}).d('tanda',0,-1,2.3,{p:{teks:'SATPAM',uk:0},c:['#2f6f4f','#ffffff']});
+ b.a('limas',0,0,4.2,4.2,1.7,3,{o:.8,m:'genteng',c:'#b85a3c'}).o('bangkutaman',-1.2,2.75,0).o('potbesar',2.3,2.7).o('portal',3.2,2.6,0,{p:{L:4,bk:0}});return b.D}},
+posdua:{n:'Pos satpam dua jalur',i:'Pos di tengah jalan, palang masuk dan keluar, kanopi lebar',f(){const b=new B();b.R(0,-1.5,-2.8,1.5,2.8,3);b.lr(0,F('panelalu','#dfe4e6'));b.dlm(0,0,0,F('cat','#eef1ef',0,{bawah:'#1f6f8b'}),['karet','#39444b','#4c8bb8']);
+ b.b(0,'loketj',-1.5,1.4,{w:1.4,h:1.15,y:1,c:['#1f6f8b']}).b(0,'loketj',1.5,1.4,{w:1.4,h:1.15,y:1,c:['#1f6f8b']}).b(0,'mati',0,2.8,{w:2.3,h:1.5,y:1,c:['#23292d']}).b(0,'polos',0,-2.8,{w:.95,c:['#dfe4e6','#1f6f8b']}).b(0,'mati',-1.5,-1,{w:1.6,h:1,y:1.4,c:['#23292d']}).b(0,'mati',1.5,-1,{w:1.6,h:1,y:1.4,c:['#23292d']});
+ b.o('mejacctv',0,2.2,PI).o('arsip',-1.1,-2.35).o('arsip',-1.1,-1.75,H).o('lidahmertua',1.15,-2.4).d('papankunci',0,1.5,-2.2).d('jam',0,-1.5,.2).g('lpanel',0,1.2,{h:2.86}).g('lpanel',0,-1.3,{h:2.86}).d('tanda',0,0,3,{dy:2.76,p:{teks:'KEAMANAN',uk:0},c:['#1f6f8b','#ffffff']});
+ b.a('datar',0,0,12.4,5.2,.35,3.75,{o:.4,m:'cat',c:'#f4f6f6',lis:'#1f6f8b'});for(const s of[-1,1]){for(const z of[-2,2])b.o('kolombulat',s*5.9,z,0,{c:['#dfe4e6']}).o('kolombulat',s*1.95,z,0,{c:['#dfe4e6'],s:1});b.o('portal',s*1.95,3.4,s>0?0:PI,{p:{L:3.6,bk:s>0?1:0},c:['#1f6f8b','#ffffff','#30373c']})}b.u(0,'kotak',-6.4,-5,6.4,5,'aspalhalus','#4c5055','#6b6f72').u(0,'kotak',-2.2,-3.3,2.2,3.8,'paving','#b9a892','#7f7464');return b.D}},
 rtuan:{n:'Ruang ganti tuan rumah',i:'14 × 9 m, 16 loker, shower, bak es, toilet',f(){const b=new B();b.R(0,-7,-4.5,7,4.5).W(0,2.5,-4.5,2.5,4.5).W(0,2.5,.5,7,.5);luar(b);
  b.dlm(0,-2,0,F('cat','#eef1f2',0,{bawah:nv,atas:em,pm:'papan',pc:'#b98a55'}),['karet','#26323c','#3f78a8']).dlm(0,5,-2,basah(nv,'#5f86a8'),['heksa','#dfe8ea','#9fb4bd']).dlm(0,5,2,basah(nv,'#5f86a8'),['heksa','#dfe8ea','#9fb4bd']);
  b.b(0,'polos',1.2,4.5,{c:['#dfe4e6',nv]}).b(0,'lubangk',2.5,-1.6,{w:1.2,h:2.3,c:[nv]}).b(0,'polos',2.5,1.7,{w:.95,c:['#dfe4e6',nv]}).bs(0,'pita',4,-4.5,6,-4.5,1,{w:2.6,h:.6,y:2.6});
@@ -12,6 +24,18 @@ rtuan:{n:'Ruang ganti tuan rumah',i:'14 × 9 m, 16 loker, shower, bak es, toilet
  for(const x of[3.15,4.25,5.35,6.4])b.o('shower',x,-3.88);b.o('esbak',5.7,-.12,PI);
  b.o('wastafel3',5.2,.9).o('urinoir3',3.75,4.12,PI,{c:[LS,nv]}).o('bilik',5.4,3.62,PI,{c:[nv,LS]}).o('bilik',6.38,3.62,PI,{c:[nv,LS]}).d('pengering',0,6.9,1.9);
  return lampu(b,[-4.6,-1.8],[-.4,-1.8],[-4.6,1.8],[-.4,1.8],[4.8,-2],[4.8,2.4]).D}},
+relit:{n:'Ruang ganti elit',i:'12 × 8 m, loker berlampu bernomor, shower',f:()=>ruangLepas('tuan',12,8,{w0:'#8e1f2d',w1:'#ffffff',gaya:'elit'})},
+rarena:{n:'Ruang ganti gaya arena',i:'12 × 9 m, bilik lebar dengan kursi kulit',f:()=>ruangLepas('tuan',12,9,{w0:'#1d2a38',w1:'#f2a31c',gaya:'arena'})},
+rkacal:{n:'Ruang ganti kaca',i:'12 × 8 m, loker kaca menyala',f:()=>ruangLepas('tuan',12.4,8,{w0:'#14543f',w1:'#e8d9a8',gaya:'kaca'})},
+rklasik:{n:'Ruang ganti klasik',i:'10 × 7 m, gantungan kayu gaya Inggris',f:()=>ruangLepas('tuan',10.4,7.4,{w0:'#7b1e2b',w1:'#f3e3c3',gaya:'klasik'})},
+rbundar:{n:'Ruang ganti melingkar',i:'9 × 9 m, 15 loker melengkung menghadap ke tengah',f(){const b=new B(),c='#1f5fbf';b.R(0,-4.6,-4.6,4.6,4.6);luar(b);b.dlm(0,0,0,F('cat','#eef2f6',0,{bawah:nv,atas:c}),['karet','#26323c',c]);b.b(0,'polos',0,4.6,{w:1.3,c:['#dfe4e6',nv]});
+ for(const[i,r]of[0,H,-H].entries())b.o('lokerlengkung',-Math.sin(r)*3.4,-Math.cos(r)*3.4,r,{c:['#e9e6df',c,LS,nv],p:{isi:'penuh',no:[6,1,11][i]}});b.o('rug',0,0,0,{c:[nv,em]}).o('pijat',-3.4,3.2,H).o('papantaktik',3.2,3.5,PI-.5).d('jam',0,2,4.5).d('tanda',0,1.5,4.7,{p:{teks:'TUAN RUMAH',uk:0},c:[nv,LS]});return lampu(b,[-1.6,-1.2],[1.6,-1.2],[-1.6,1.8],[1.6,1.8]).D}},
+rakademi:{n:'Ruang ganti akademi',i:'9 × 6 m, loker anak warna-warni',f(){const b=new B(),c='#3f9b5a';b.R(0,-4.5,-3,4.5,3);luar(b);b.dlm(0,0,0,F('zigzag','#fff6e6','#ffe2b8',{bawah:c}),['karet','#5fae6e','#f2c21c']);b.b(0,'polos',3.4,3,{c:['#dfe4e6',c]}).bs(0,'bulat',-2.4,3,1,3,2,{w:1.2,h:1.2,y:1.1});
+ for(const[i,x]of[-2.9,0,2.9].entries())b.o('lokeranak',x,-2.62,0,{p:{isi:'penuh',no:1+i*4}});b.o('lokeranak',-4.12,.4,H,{p:{isi:'penuh',no:13}}).o('bangkuganti',-.6,-.2).o('bangkuganti',-.6,1.2).o('sbolaasli',2,.6).o('troliminum',3.7,-.6,-H).d('jam',0,2.1,2.9).d('tanda',0,2.1,3.1,{p:{teks:'AKADEMI',uk:0},c:[c,LS]});return lampu(b,[-2.2,0],[2.2,0]).D}},
+rtitip:{n:'Loker penonton',i:'8 × 5 m, kubus warna dan loker digital',f:()=>ruangLepas('titip',8,5,{w0:'#e4583a'})},
+rkios:{n:'Kios makan minum',i:'6 × 4,5 m, jendela saji lebar',f:()=>ruangLepas('kios',6,4.5,{w0:'#c1272d'})},
+rtoko:{n:'Toko klub',i:'8 × 6 m, jersey, manekin, kasir',f:()=>ruangLepas('toko',8,6,{w0:'#1d3f5e',w1:'#ffffff'})},
+rpulih:{n:'Ruang pemulihan',i:'9 × 6 m, bak es dan ranjang pijat',f:()=>ruangLepas('pulih',9,6)},
 rtamu:{n:'Ruang ganti tamu',i:'9 × 7 m, loker besi, shower, toilet',f(){const b=new B(),c='#b5583a';b.R(0,-4.5,-3.5,4.5,3.5).W(0,1.5,-3.5,1.5,3.5);luar(b);
  b.dlm(0,-1,0,F('cat','#f3eee4',0,{bawah:'#59656a',pm:'garis',pc:'#e8dfcf',pc2:'#dccdb4'}),['vinil','#8f979a']).dlm(0,3,0,basah(c,'#d99c80'),['kotak','#efe9df','#c9bda9']);
  b.b(0,'baja',.6,3.5,{c:['#c9d0d2',c]}).b(0,'polos',1.5,.1,{w:.95,c:['#dfe4e6',c]}).b(0,'pita',3,-3.5,{w:2,h:.6,y:2.6});

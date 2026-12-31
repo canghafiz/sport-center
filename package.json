@@ -1,7 +1,7 @@
 {
   "name": "sport-center",
   "productName": "Sport Center",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Game membangun pusat sepak bola dan futsal",
   "main": "main.js",
   "private": true,
@@ -15,6 +15,7 @@
     "@gltf-transform/cli": "^4.5.1",
     "electron": "^38.2.0",
     "esbuild": "^0.25.9",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "@fontsource/titan-one": "^6.0.1"
   }
 }

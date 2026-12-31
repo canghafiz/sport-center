@@ -1,8 +1,60 @@
 SPORT CENTER: SUMBER BAHAN
 
-Model 3D, tekstur, dan langit: Poly Haven (polyhaven.com) dan ambientCG (ambientcg.com), CC0.
+Model perabot, tekstur, dan langit: Poly Haven (polyhaven.com) dan ambientCG (ambientcg.com), CC0.
 Lambang di perakit logo klub: game-icons.net (Lorc, Delapouite, dan kontributor lain), CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Warna dan garis tepinya diubah.
-Huruf: Gabarito, SIL Open Font License 1.1.
+Huruf: Titan One (Rodrigo Fuenzalida) dan Gabarito, SIL Open Font License 1.1.
 Mesin 3D: three.js, MIT. Aplikasi desktop: Electron, MIT.
 
-Semua merek, klub, dan sponsor di game ini rekaan.
+KENDARAAN
+Modelnya disederhanakan, warnanya dibuat bisa diganti, roda dan sebagian gambarnya diubah, dan tulisan mereknya dihapus. Nama di dalam tanda kutip adalah judul karya dari pembuatnya.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ (lewat Sketchfab dan arsip Objaverse).
+- Bus pariwisata: "Indonesia Ecolin Bus" oleh Adityakm, CC BY 4.0, https://sketchfab.com/3d-models/08d4c1b35f82404e9f6b50e970baadb9
+- Bus kota: "Generic Town Bus" oleh own.guest, CC BY 4.0, https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd
+- Bus sudut bulat: "Laz 695" oleh whisper.alt, CC BY 4.0, https://sketchfab.com/3d-models/ddfd0b9846c24a058874521e9d170bcb
+- Bus sedang: "Bus PAZ" oleh slavashatrovoy, CC BY 4.0, https://sketchfab.com/3d-models/e36f7c642f344eaa849db4c0312ef7e2
+- Bus tingkat: "Bus" oleh businessyuen, CC BY 4.0, https://sketchfab.com/3d-models/cc159e95590b49999c6e08793eb0a76a
+- Bus antarkota: "Coach bus" oleh own.guest, CC BY 4.0, https://sketchfab.com/3d-models/89866d7d4a314f1f81b024280b1cf416
+- Bus sekolah: "1990s International 3800 School Bus" oleh NotComedyGold, CC BY 4.0, https://sketchfab.com/3d-models/a2f8bc5830b34a67b72ceedbe009a604
+- Bus atap terbuka: "Autobus Garford" oleh caroline-loubier, CC BY 4.0, https://sketchfab.com/3d-models/afaa70e4e3894d2683afc625c755d69c
+- Coupe sport: "BMW M4 Competition" oleh Seatla Morake, CC0, https://www.blenderkit.com/asset-gallery-detail/ade0d0cf-a3ec-4c9c-b242-a7b6abb27a9d/
+- Mobil 4x4: "Land Rover Defender 1996" oleh F.Z Studio, CC0, https://www.blenderkit.com/asset-gallery-detail/c8c7fcaa-9bbe-4233-af38-a750f3e568b5/
+
+MUSIK DAN SUARA
+Musik dan suara, semuanya CC0 (bebas dipakai), dari OpenGameArt dan Kenney
+- "Cozy Puzzle In-Game 1", "Cozy Puzzle In-Game 2", "Cozy Puzzle Stage Select" oleh MintoDog, https://opengameart.org/content/cozy-puzzle-in-game-1
+- "Slow Stride" dan "Ambient Bird Sounds" oleh isaiah658, https://opengameart.org/content/slow-stride
+- "Feel Good Summer Tune" oleh skrjablin, https://opengameart.org/content/feel-good-summer-tune
+- "A Cup of Tea" dan "Oceanside" oleh TAD, https://opengameart.org/content/lofi-compilation
+- "Another August" oleh cynicmusic (The Cynic Project), https://opengameart.org/content/another-august
+- "Applause in a large hall or church" oleh eXpl0it3r, https://opengameart.org/content/applause-in-a-large-hall-or-church
+- Bunyi tombol "Interface Sounds" oleh Kenney, https://kenney.nl
+Angin, ombak, jangkrik, langkah kaki, dan bunyi membangun dibuat langsung oleh game.
+
+RUMAH DAN GEDUNG DI SEKITAR LAHAN
+Hanya ada di installer. Lisensinya mengizinkan model dipakai di dalam game, tetapi tidak mengizinkan berkasnya dibagikan sendiri, jadi berkasnya tidak disertakan di kode sumber ini. Tanpa berkas itu, game memakai rumah sederhana buatan sendiri.
+- minimalis: "Modern House 2" oleh Rodrigo Marini, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/0fc72254-7141-44dd-b25b-522cb80fa760/
+- elegan: "Modern Elegance House" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/264b47f4-a1ee-4c31-9ee9-4c0e8dc1a98b/
+- kubus: "Modern House" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/e40d60b4-dd5a-44d7-ba16-44a4560f7b39/
+- atapcuram: "House" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/658187de-6221-4f93-a4fc-7459325717e2/
+- kecil: "Small House" oleh Dal Roron, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/141b8a53-a0f1-447c-9e9c-ea2ea3b77e29/
+- kolb: "House KolB" oleh Andrew CO, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/b4646b36-35f6-42f4-8d52-b3434c9b5c6a/
+- satulantai: "Modern One-Story House" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/d2b700e2-4ee8-428f-ad09-90a241947555/
+- vilakuning: "House" oleh Jan Holinka, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/474c7f8c-f88c-45e0-bfea-ef81a96b6c87/
+- retret: "Modern Retreat House" oleh supartwi archai, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/9966b0a9-2ef4-41eb-b38a-f10b2a6782d4/
+- engawa: "Engawa Japan House" oleh supartwi archai, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/433a87e1-2588-4f25-b700-ed82735718a8/
+- pinusl: "L-Shaped Pine House with Covered Terrace" oleh supartwi archai, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/00b0ef4d-cd86-4574-8454-91aa8d02cf33/
+- pinus: "Single-Storey Pine House  Engawa Veranda" oleh supartwi archai, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/c784d094-0b43-426f-bd9c-743162591af1/
+- serambi: "Garden Gallery House" oleh supartwi archai, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/315d0684-aa5a-449e-87ac-5469ad504f80/
+- halaman: "Rain Court House" oleh supartwi archai, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/896b532d-257a-4386-80b7-b4bfbc3f70dc/
+- studio: "Studio House 6" oleh Seatla Morake, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/e2686c91-ad01-46fe-8b8d-fc8da9dc85eb/
+- datar: "Modern One Storey House" oleh Blaž Mraz, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/c1c4c22d-22b8-4cb6-951f-bcd45babae78/
+- salju: "Snow-covered brick building exterior" oleh Iteration Unlimited , BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/4505dee5-b905-461d-a089-7dabff459d76/
+- kayujepang: "Japanese house" oleh ali alipour, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/cc49adb8-f86d-4f19-808c-f50538c818c6/
+- apartemen: "Apartment Building" oleh Abraham Ballesteros, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/139a3453-ca09-42e0-b872-0c6f4b2e3614/
+- menarabata: "Apartment Building" oleh Abraham Ballesteros, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/51f37e5f-c6b2-4634-8947-c49b51534020/
+- rusun: "ResidentalBuilding" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/390bca29-1474-46b7-a288-145dbb2362f8/
+- apartemenputih: "Modern apartment building" oleh Paweł Wałasiewicz, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/b3faf096-32df-466d-b04d-7c8b3b3983df/
+- kantor: "Modern Building 05" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/62fdfda9-d732-41db-8a2c-254bed478c92/
+- menarakaca: "Glass Building" oleh Abbos Mirzayev, BlenderKit Royalty Free, https://www.blenderkit.com/asset-gallery-detail/afd46d4c-a7c3-42a8-9fb3-9c05aa90b0fb/
+
+Semua klub dan sponsor di game ini rekaan. Game ini tidak punya hubungan dengan pemilik merek yang namanya muncul di judul karya di atas.
